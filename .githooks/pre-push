@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+remote=$1
+zero=0000000000000000000000000000000000000000
+
+while read -r _local_ref head _remote_ref base; do
+  if [[ "$head" == "$zero" ]]; then
+    continue
+  fi
+  if [[ "$base" != "$zero" ]]; then
+    bash .github/security/scan.sh "$base..$head" </dev/null
+  elif [[ "$remote" =~ ^[a-zA-Z0-9._/-]+$ ]] && git remote get-url -- "$remote" >/dev/null 2>&1; then
+    bash .github/security/scan.sh "$head" "$remote" </dev/null
+  else
+    bash .github/security/scan.sh "$head" </dev/null
+  fi
+done

@@ -10,11 +10,20 @@ Before publishing, review outgoing files and commits for personal contact detail
 
 ## Sensitive data check
 
+To scan before uploading, install [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) and enable the repository hook from the checkout root. Check for an existing hook path first. If you already use custom hooks, call `.githooks/pre-push` with the original arguments and input from your current hook.
+
+~~~bash
+git config --get core.hooksPath
+git config --local core.hooksPath .githooks
+~~~
+
+The hook scans commits introduced by each pushed ref. For new refs, it excludes commits already reachable from local tracking refs for the destination remote. Fetch the destination first to refresh those refs. The hook stops the push if the scanner fails to run. Both the hook and CI require GitHub noreply addresses for the Git author and committer.
+
 Pull requests targeting main and pushes to main run a read-only Gitleaks check on the outgoing commits. It scans Git patches, commit messages, author and committer identities, and changed filenames. Earlier commits in the range are included even if the final tree has removed the value. Public CI prints a pass or failure without matching text, paths or report artifacts.
 
 Gitleaks supplies credential and private-key rules. The repository adds email addresses, user home paths and labelled phone numbers. GitHub noreply addresses and the reserved example.com, example.net and example.org email domains are permitted. Review free-form personal information and binary assets separately, including names, addresses, images and document metadata. CI runs after upload; run the same check locally before pushing.
 
-Install [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1), then run from the repository root after committing:
+To run the same check manually, run from the repository root after committing:
 
 ~~~bash
 git fetch origin main
