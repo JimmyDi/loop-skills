@@ -11,3 +11,11 @@ coverage/
 output/
 outputs/
 *.log
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite3-wal
+*.sqlite-shm
+*.sqlite3-shm
+*.tgz
+/reports/

@@ -31,6 +31,14 @@ jobs:
           tar -xzf gitleaks.tgz -C scan-bin gitleaks
           echo "$RUNNER_TEMP/scan-bin" >> "$GITHUB_PATH"
 
+      - name: Install ExifTool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libimage-exiftool-perl
+
+      - name: Test file and image checks
+        run: python3 -m unittest discover -s .github/security
+
       - name: Scan outgoing commits
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
