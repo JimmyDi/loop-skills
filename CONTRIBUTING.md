@@ -6,6 +6,8 @@
 4. Import the folder in Loop and run the workflow with synthetic inputs. Check that relative resource links resolve and record which Loop interfaces you tested.
 5. Add an entry to the [catalog](README.md#catalog) with the folder link, purpose, and prerequisites. Record user-visible changes in the [changelog](CHANGELOG.md).
 
+When preparing a version of the repository, follow the [release documentation](docs/releases.md).
+
 ## Pre-PR publication review
 
 Before pushing or opening a PR, review the complete outgoing change set against its target branch. Include file names and contents, new files intended for the PR, outgoing commits and messages, author and committer identities, added and deleted lines, PR title and description, and all intended attachments. Use a public handle and a GitHub noreply address for both Git identities.
