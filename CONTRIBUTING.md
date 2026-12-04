@@ -6,7 +6,21 @@
 4. Import the folder in Loop and run the workflow with synthetic inputs. Check that relative resource links resolve and record which Loop interfaces you tested.
 5. Add an entry to the [catalog](README.md#catalog) with the folder link, purpose, and prerequisites. Record user-visible changes in the [changelog](CHANGELOG.md).
 
-Before publishing, review outgoing files and commits for personal contact details, credentials, private paths, and generated task data. Use a public handle and a GitHub noreply address for the author and committer.
+## Pre-PR publication review
+
+Before pushing or opening a PR, review the complete outgoing change set against its target branch. Include file names and contents, new files intended for the PR, outgoing commits and messages, author and committer identities, added and deleted lines, PR title and description, and all intended attachments. Use a public handle and a GitHub noreply address for both Git identities.
+
+Check for these five categories.
+
+1. **Credentials.** API keys, passwords, private keys, tokens, cookies, connection strings, and signed URLs.
+2. **Personal information.** Private contact details, names tied to private activity, addresses, precise locations, account identifiers, and personal or customer records.
+3. **Private paths and infrastructure.** Machine-specific paths, internal hosts, private endpoints, private repository URLs, and deployment identifiers.
+4. **Private working data.** Real prompts, conversations, task or session history, local configuration, logs, caches, and generated output.
+5. **Hidden or embedded data.** Encoded values, source maps, metadata, watermarks, screenshots, recordings, documents, and archives.
+
+Run the [automated check](#sensitive-data-check) and review any matches locally in context. Open intended images, video, audio, PDFs, archives, and other attachments locally to inspect both their visible or audible content and metadata where relevant. Check screenshots and rendered media for visible names, paths, and watermarks. The automation covers sensitive metadata in PNG, JPEG, and WebP files. Image text and other media contents require separate review. Uninspected outgoing material blocks publication.
+
+If sensitive information is found, stop PR creation or updates and related pushes or uploads. Report only the category, a safe repository-relative location when available, and the blocked status. Omit matched values and redact any sensitive part of the location. Wait for explicit instructions before editing, redacting, deleting, or excluding affected content, rewriting commits, or rotating credentials. Recheck the authorized changes before resuming publication.
 
 ## Sensitive data check
 
@@ -30,4 +44,4 @@ git fetch origin main
 bash .github/security/scan.sh "$(git rev-parse origin/main)..$(git rev-parse HEAD)"
 ~~~
 
-If it fails, review locally. Remove private data from every affected outgoing commit and revoke exposed credentials. Review changes to the workflow, rules and scan script as part of PR review. See [Gitleaks configuration](https://github.com/gitleaks/gitleaks#configuration) and [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use).
+If the check fails, follow the [publication review procedure](#pre-pr-publication-review). Review changes to the workflow, rules and scan script as part of PR review. See [Gitleaks configuration](https://github.com/gitleaks/gitleaks#configuration) and [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use).
