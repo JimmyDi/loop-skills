@@ -46,3 +46,10 @@ scan() {
 scan git --log-opts="-m ${revisions[*]}" .
 # Stream NUL-delimited filenames, messages and raw identities, including both rename paths.
 git -c core.quotePath=false log -m --root --no-renames --name-only -z --format='%an%n%ae%n%cn%n%ce%n%B' "${revisions[@]}" | tr '\000' '\n' | scan stdin
+
+# Scan removed lines separately because the patch scanner focuses on added lines.
+git log -m --root --no-renames --no-color --no-ext-diff --no-textconv --format= -p -U0 "${revisions[@]}" |
+  awk '/^diff --git / { hunk = 0 } /^@@ / { hunk = 1 } hunk && /^-/ { print substr($0, 2) }' |
+  scan stdin
+
+python3 .github/security/check_files.py "${revisions[@]}"
