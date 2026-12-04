@@ -1,16 +1,39 @@
-# Releases
+# Release documentation and changelog
 
-See [GitHub Releases](https://github.com/JimmyDi/loop-skills/releases) for published versions and the [changelog](../CHANGELOG.md) for changes under development.
+GitHub Releases is the public index of Loop Skills versions. The changelog records
+changes under development and the notes for each published version.
+[GitHub Releases](https://github.com/JimmyDi/loop-skills/releases) · [Changelog](../CHANGELOG.md)
 
-## Install a specific release
+## Prepare a version
 
-1. Open a release on GitHub and select its tag to browse the repository at that version.
-2. Open the desired folder under `skills/` and copy its GitHub URL. The URL should point to the folder containing `SKILL.md` and include the release tag after `/tree/`.
-3. In Loop Web, open **Settings → Integrations → Skills**, add the folder URL, review the bundle, and choose an installation scope. Install any dependencies listed in the skill's instructions separately.
+Review the catalog and Unreleased entries for the skills included in the release.
+For each new or changed skill, verify that its bundled references resolve and run
+its documented smoke check in Loop with synthetic inputs. Confirm that the catalog
+lists any new prerequisites and that each bundle includes its applicable licenses.
+[Catalog](../README.md#catalog) · [Contribution guide](../CONTRIBUTING.md)
 
-## Publish a release
+Move the confirmed entries into a dated version section in the changelog and leave
+a fresh Unreleased section at the top. Review the release notes alongside the
+bundles and merge the release changes into main.
 
-1. Review the [catalog](../README.md#catalog) and [Unreleased changes](../CHANGELOG.md#unreleased). For each new or changed skill, verify that its bundled references resolve and run its documented smoke check in Loop with synthetic inputs. Follow the [contribution guide](../CONTRIBUTING.md) for bundle and license requirements.
-2. Choose a repository-wide version and record the confirmed changes in a dated changelog section for that version. Leave a fresh `Unreleased` section at the top. Merge the changes into `main`.
-3. Create a GitHub release using a tag in the form `vMAJOR.MINOR.PATCH` on the reviewed commit. Summarize the changes and include any new dependencies, compatibility requirements, or upgrade steps in the release notes.
-4. Check that the release links to the intended commit and that the tagged skill folder URLs open the expected bundles.
+## Publication
+
+Create a GitHub Release from the reviewed commit on main using a repository-wide
+`vMAJOR.MINOR.PATCH` tag. Use the dated changelog entry for the release notes and
+include any compatibility changes, new prerequisites, or upgrade steps. Follow
+the contribution guide's publication review before uploading release material.
+[Publication review](../CONTRIBUTING.md#pre-pr-publication-review)
+
+## Install a published version
+
+Open the source tree for the release tag on GitHub and copy the URL of the skill
+folder containing `SKILL.md`. In Loop Web, open **Settings → Integrations → Skills**,
+add the tagged folder URL, review the bundle, and choose an installation scope.
+Set up dependencies as described in the skill's instructions.
+[Loop compatibility](loop-compatibility.md)
+
+## Verification
+
+Check that the GitHub release points to the reviewed commit and that its notes
+match the dated changelog section. Open the tagged folder URLs for the skills in
+the release and confirm that Loop previews the expected bundles from those URLs.
