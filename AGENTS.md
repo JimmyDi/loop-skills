@@ -10,4 +10,4 @@
 - Use a public handle and GitHub noreply email for both Git author and committer. Inspect outgoing content and commit metadata before publication.
 - Create commits, push, or modify external services only within the user's authorization.
 - Update the catalog and changelog for newly published skills or user-visible changes.
-- Run the [outgoing sensitive-data check](CONTRIBUTING.md#sensitive-data-check) before pushing or opening a PR. Review the full outgoing commit range, PR text, and intended attachments. Stop publication on unresolved findings or uninspected material.
+- Follow the [pre-PR publication review](CONTRIBUTING.md#pre-pr-publication-review) before pushing, opening, or updating a PR. Stop publication on sensitive findings or uninspected material. Report findings without exposing values and wait for explicit instructions before remediation.
