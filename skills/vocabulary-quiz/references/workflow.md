@@ -28,9 +28,20 @@ Show a numbered Markdown list of questions with labeled fields and a single cons
 
 Use the current request's watermark preference first. If the user leaves it unspecified, use the personal default above. Omit `style.watermark` when the result should have no watermark. For a watermark, pass `style.watermark.text` with 1–64 characters of single-line text. Video and PDF are separate calls, so apply the field only to the outputs the user wants marked. Show the resolved choice with the draft settings.
 
-## Preflight and jobs
+## Media preflight and setup
 
 - Before generation or a retry, choose the [file handoff](#file-handoff). Call `check_media_ready` with `checks` for the work that remains. Include `image` or `speech` when those assets must be generated, `video` or `pdf` for requested renders, and `output` for the destination. Use the same `outputDirectory` you will submit for shared output. For `image_models_missing`, report the setting names in `missingModels`. The speech check verifies the local Edge TTS installation.
+
+If readiness fails, report the failed checks and their error codes. For a preflight-only request, stop here. If the task authorizes local Media setup, continue with the steps below for a managed STDIO server when diagnosis confirms Python or its dependencies are the issue. For a remotely managed backend, report the failure to the host operator.
+
+1. Check which interpreter Media will use, starting with the configured `LOOP_MCP_MEDIA_PYTHON`, then the backend's `.venv` if present, then Python on the server's `PATH`. Confirm the selected interpreter's version and dependencies before treating `backend_start_failed` as a dependency problem.
+2. Use an available Python 3.11 or newer supported by the installed Media release. Reuse a healthy dedicated environment or create one with `python -m venv` in a stable user-owned directory outside the downloaded package cache. Run the virtual environment's interpreter with `-m pip install -r` and the `requirements.txt` bundled with the deployed Media release.
+3. Set `LOOP_MCP_MEDIA_PYTHON` on the Media MCP server to the absolute path of the dedicated interpreter. Use the server's saved STDIO environment in Loop when it owns the connection. Reconnect the server, then repeat `check_media_ready` with the original checks and output destination. Continue only when the required checks pass. If setup fails, report the remaining error and preserve the approved draft and any completed assets.
+
+An `output_unwritable` result for an explicit `outputDirectory` is diagnosed separately. For shared output, verify the configured artifact root and that the destination is writable within it. Use scratch output only if the requested handoff can deliver scratch files.
+
+## Render jobs
+
 - Give each async submission a unique `idempotencyKey` for this production run, including separate keys for the image, question speech, and answer speech of each question. Keep the keys, submitted inputs, and returned `jobId`s in the session's tool history for resuming. Save the minimal results and IDs by emitting or returning them from Codemode. If the submission timed out or returns `submission_unknown`, reuse the same key and identical inputs to check once the server responds. If the result stays unknown, surface that state before attempting another generation under a new key.
 - Query known `jobId`s with `get_media_job` across tool calls. Leave a short interval between checks of queued or running jobs. For `failed`, use `error.code`, `error.stage`, and `error.message` when available. Fix the failed step, reuse available assets, and use a new key when submitting a replacement for a confirmed terminal failure. A successful result with `available: false` needs a saved copy or a replacement for that asset. Use `cancel_media_job` if the user requests cancellation of a known active job. A `cancelling` result still needs polling.
 
