@@ -1,0 +1,7 @@
+interface:
+  display_name: "Vocabulary Quiz"
+  short_description: "Create English vocabulary countdown quiz videos"
+  default_prompt: "Use $vocabulary-quiz to draft and render an English vocabulary countdown video."
+
+policy:
+  allow_implicit_invocation: true

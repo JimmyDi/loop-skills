@@ -4,7 +4,7 @@ Independently installable Agent Skills for [Loop](https://github.com/JimmyDi/loo
 
 ## Catalog
 
-Published skills belong in [skills/](skills/). The catalog currently has no entries.
+- [Vocabulary Quiz](skills/vocabulary-quiz/SKILL.md) creates English fill-in-the-blank videos with a 3–2–1 countdown and an optional worksheet PDF. Rendering requires Media MCP 0.4.1 or later. Remote HTTP delivery requires a supported authenticated import, shared output, or an authorized download client.
 
 ## Install a skill
 
