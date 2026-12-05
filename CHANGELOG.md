@@ -9,3 +9,7 @@
 - Added an opt-in pre-push hook that runs the shared sensitive-data check and verifies GitHub noreply addresses for outgoing commits.
 - Check outgoing commits for local-only files and personal information in PNG, JPEG and WebP metadata.
 - Add the standalone Vocabulary Quiz skill for countdown videos and companion PDFs through Media MCP, with readiness checks, async rendering, safe retries, optional watermarks, and capability-based file handoff.
+
+### Changed
+
+- Vocabulary Quiz reports Media readiness during preflight and guides authorized local Python setup before retrying failed checks.
