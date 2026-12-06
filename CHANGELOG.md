@@ -12,4 +12,5 @@
 
 ### Changed
 
+- Vocabulary Quiz can wait for long Media renders in one tool call and resume with the same job ID if the wait expires. Older servers retain short waits or status checks.
 - Vocabulary Quiz reports Media readiness during preflight and guides authorized local Python setup before retrying failed checks.
