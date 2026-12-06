@@ -43,7 +43,22 @@ An `output_unwritable` result for an explicit `outputDirectory` is diagnosed sep
 ## Render jobs
 
 - Give each async submission a unique `idempotencyKey` for this production run, including separate keys for the image, question speech, and answer speech of each question. Keep the keys, submitted inputs, and returned `jobId`s in the session's tool history for resuming. Save the minimal results and IDs by emitting or returning them from Codemode. If the submission timed out or returns `submission_unknown`, reuse the same key and identical inputs to check once the server responds. If the result stays unknown, surface that state before attempting another generation under a new key.
-- Query known `jobId`s with `get_media_job` across tool calls. Leave a short interval between checks of queued or running jobs. For `failed`, use `error.code`, `error.stage`, and `error.message` when available. Fix the failed step, reuse available assets, and use a new key when submitting a replacement for a confirmed terminal failure. A successful result with `available: false` needs a saved copy or a replacement for that asset. Use `cancel_media_job` if the user requests cancellation of a known active job. A `cancelling` result still needs polling.
+- For a long image or video render, use a single Codemode call with one long Media operation. When the Media tool advertises a wait limit of at least 1,140,000 ms and Loop's Tool timeout is confirmed to be at least 1,200 seconds for that server, pass `waitMs: 1140000` (19 minutes). Start the script with `// @options: {"timeout_ms": 1260000}` (21 minutes). Return the tool result so the session retains its files or job ID. Use the tool's advertised name from discovery.
+- If the server or Loop configuration does not support the long wait, use a wait budget within the advertised limit and below Loop's tool timeout. Use `40000` ms with the standard 60-second Loop timeout and a server that accepts it. Omit `waitMs` if the generation tool does not advertise it. The shorter budget is also suitable for speech and routine PDF renders.
+- On `succeeded`, use the returned files. If a wait returns `queued` or `running`, call `wait_media_job` with the same `jobId` and the selected budget. Use a separate Codemode call with the long script deadline for each long wait.
+
+For example, after discovering the image tool and confirming the long wait settings:
+
+```javascript
+// @options: {"timeout_ms": 1260000}
+return await tools["<discovered image tool name>"]({
+  prompt: "A red apple on a plain background",
+  idempotencyKey: "fixture-quiz-image",
+  waitMs: 1140000,
+});
+```
+
+- With older Media servers that lack `wait_media_job`, use `get_media_job` with a short interval between checks. For `failed`, use `error.code`, `error.stage`, and `error.message` when available. Fix the failed step, reuse available assets, and use a new key for a replacement only after confirmed terminal failure. A successful result with `available: false` needs a saved copy or a replacement for that asset. Use `cancel_media_job` if the user requests cancellation of a known active job. If it returns `cancelling`, use the same wait procedure to confirm the outcome.
 
 ## Renderer inputs
 
